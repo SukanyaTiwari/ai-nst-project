@@ -1,4 +1,5 @@
 import os
+import urllib.request
 import torch
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory
 from flask_wtf import FlaskForm
@@ -33,19 +34,32 @@ class UploadForm(FlaskForm):
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# encoder = VGGEncoder('vgg_normalised.pth').to(device)
-# decoder = Decoder().to(device)
-# decoder.load_state_dict(torch.load('/home/ubuntu/Desktop/NST_Code/experiment/final_exp/decoder_final.pth'))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 VGG_PATH = os.path.join(BASE_DIR, "vgg_normalised.pth")
-
 DECODER_PATH = os.path.join(
     BASE_DIR,
     "experiment",
     "cpu_training_balanced",
     "decoder_20.pth"
 )
+
+# Auto-download model weights from GitHub Release if missing
+os.makedirs(os.path.dirname(DECODER_PATH), exist_ok=True)
+
+if not os.path.exists(VGG_PATH):
+    print("Downloading vgg_normalised.pth...")
+    urllib.request.urlretrieve(
+        "https://github.com/SukanyaTiwari/ai-nst-project/releases/download/v1.0/vgg_normalised.pth",
+        VGG_PATH
+    )
+
+if not os.path.exists(DECODER_PATH):
+    print("Downloading decoder_20.pth...")
+    urllib.request.urlretrieve(
+        "https://github.com/SukanyaTiwari/ai-nst-project/releases/download/v1.0/decoder_20.pth",
+        DECODER_PATH
+    )
 
 encoder = VGGEncoder(VGG_PATH).to(device)
 
@@ -163,8 +177,3 @@ def send_example(filename):
 if __name__ == '__main__':
     from werkzeug.serving import run_simple
     run_simple('localhost', 5000, app, use_reloader=True, use_debugger=True)
-
-
-
-
-
