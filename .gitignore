@@ -1,5 +1,12 @@
-﻿cd NST_Code
-@"
+# # Ignore macOS system files
+# .DS_Store
+# **/.DS_Store
+
+# # Ignore Python bytecode directories
+# __pycache__/
+# **/__pycache__/
+# *.pyc
+
 .DS_Store
 __pycache__/
 *.pyc
@@ -11,4 +18,5 @@ style_data/
 decoder_test_output*
 comparison_epoch_*.png
 *.pth
-"@ | Out-File -FilePath .gitignore -Encoding utf8
+!vgg_normalised.pth
+!experiment/cpu_training_balanced/decoder_20.pth
