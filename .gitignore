@@ -1,0 +1,14 @@
+﻿cd NST_Code
+@"
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+content_data/
+style_data/
+decoder_test_output*
+comparison_epoch_*.png
+*.pth
+"@ | Out-File -FilePath .gitignore -Encoding utf8
